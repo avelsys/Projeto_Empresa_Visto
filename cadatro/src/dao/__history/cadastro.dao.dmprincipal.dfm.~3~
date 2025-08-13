@@ -1,0 +1,20 @@
+object dmPrincipal: TdmPrincipal
+  Height = 102
+  Width = 581
+  object fdcConector: TFDConnection
+    Params.Strings = (
+      
+        'Database=D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\cadatro\bin\' +
+        'DataBase\db.fdb'
+      'User_Name=SYSDBA'
+      'Password=masterkey'
+      'DriverID=FB')
+    LoginPrompt = False
+    Left = 56
+    Top = 24
+  end
+  object FDPhysFBDriverLink1: TFDPhysFBDriverLink
+    Left = 224
+    Top = 24
+  end
+end

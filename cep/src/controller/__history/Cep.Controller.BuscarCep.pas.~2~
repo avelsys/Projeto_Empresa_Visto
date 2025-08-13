@@ -1,0 +1,139 @@
+unit Cep.Controller.BuscarCep;
+
+interface
+
+uses
+  uModel, System.SysUtils, System.Classes;
+
+type
+  // Evento para notificar quando a consulta for concluída
+  TConsultaConcluida = procedure(Endereco: TEndereco; Sucesso: Boolean; MensagemErro: string) of object;
+  TConsultaIniciada = procedure of object;
+
+  // Classe Controller que gerencia a comunicação entre Model e View
+  TCEPController = class
+  private
+    FCEPService: TCEPService;
+    FOnConsultaConcluida: TConsultaConcluida;
+    FOnConsultaIniciada: TConsultaIniciada;
+    FThread: TThread;
+  public
+    constructor Create;
+    destructor Destroy; override;
+
+    procedure ConsultarCEP(const ACEP: string);
+    function ValidarCEP(const ACEP: string): Boolean;
+    function FormatarCEP(const ACEP: string): string;
+    function LimparCEP(const ACEP: string): string;
+
+    property OnConsultaConcluida: TConsultaConcluida read FOnConsultaConcluida write FOnConsultaConcluida;
+    property OnConsultaIniciada: TConsultaIniciada read FOnConsultaIniciada write FOnConsultaIniciada;
+  end;
+
+implementation
+
+{ TCEPController }
+
+constructor TCEPController.Create;
+begin
+  inherited Create;
+  FCEPService := TCEPService.Create;
+end;
+
+destructor TCEPController.Destroy;
+begin
+  if Assigned(FThread) and not FThread.Finished then
+    FThread.Terminate;
+
+  FCEPService.Free;
+  inherited Destroy;
+end;
+
+procedure TCEPController.ConsultarCEP(const ACEP: string);
+begin
+  // Notifica que a consulta foi iniciada
+  if Assigned(FOnConsultaIniciada) then
+    FOnConsultaIniciada;
+
+  // Executa a consulta em uma thread separada para não travar a interface
+  FThread := TThread.CreateAnonymousThread(
+    procedure
+    var
+      Endereco: TEndereco;
+      Sucesso: Boolean;
+      MensagemErro: string;
+    begin
+      try
+        Endereco := FCEPService.ConsultarCEP(ACEP);
+        Sucesso := not Endereco.Erro;
+
+        if not Sucesso then
+        begin
+          if not Endereco.CEPValido then
+            MensagemErro := 'CEP inválido. O CEP deve conter 8 dígitos.'
+          else
+            MensagemErro := 'CEP não encontrado ou erro na consulta.';
+        end
+        else
+          MensagemErro := '';
+
+      except
+        on E: Exception do
+        begin
+          Endereco := TEndereco.Create;
+          Endereco.Erro := True;
+          Sucesso := False;
+          MensagemErro := 'Erro na consulta: ' + E.Message;
+        end;
+      end;
+
+      // Retorna o resultado na thread principal
+      TThread.Queue(nil,
+        procedure
+        begin
+          if Assigned(FOnConsultaConcluida) then
+            FOnConsultaConcluida(Endereco, Sucesso, MensagemErro);
+        end
+      );
+    end
+  );
+
+  FThread.Start;
+end;
+
+function TCEPController.ValidarCEP(const ACEP: string): Boolean;
+var
+  CEPLimpo: string;
+begin
+  CEPLimpo := LimparCEP(ACEP);
+  Result := (Length(CEPLimpo) = 8);
+
+  if Result then
+  begin
+    try
+      CEPLimpo.ToInteger;
+    except
+      Result := False;
+    end;
+  end;
+end;
+
+function TCEPController.FormatarCEP(const ACEP: string): string;
+var
+  CEPLimpo: string;
+begin
+  CEPLimpo := LimparCEP(ACEP);
+
+  if Length(CEPLimpo) = 8 then
+    Result := Copy(CEPLimpo, 1, 5) + '-' + Copy(CEPLimpo, 6, 3)
+  else
+    Result := ACEP;
+end;
+
+function TCEPController.LimparCEP(const ACEP: string): string;
+begin
+  Result := StringReplace(StringReplace(ACEP, '-', '', [rfReplaceAll]), '.', '', [rfReplaceAll]);
+  Result := StringReplace(Result, ' ', '', [rfReplaceAll]);
+end;
+
+end.

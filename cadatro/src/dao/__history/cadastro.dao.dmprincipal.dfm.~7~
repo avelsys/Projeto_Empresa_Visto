@@ -1,0 +1,23 @@
+object dmPrincipal: TdmPrincipal
+  Height = 575
+  Width = 581
+  object fdcConector: TFDConnection
+    Params.Strings = (
+      
+        'Database=D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\cadatro\bin\' +
+        'DataBase\db.fdb'
+      'User_Name=SYSDBA'
+      'Password=masterkey'
+      'DriverID=FB')
+    Connected = True
+    LoginPrompt = False
+    Left = 56
+    Top = 24
+  end
+  object physDriverFireBird: TFDPhysFBDriverLink
+    VendorHome = 'D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\cadatro'
+    VendorLib = 'fbclient.dll'
+    Left = 192
+    Top = 24
+  end
+end

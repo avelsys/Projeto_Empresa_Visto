@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2025/08/13 07:58:34.000.238,=C:\Users\aveli\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/08/13 08:00:57.000.151,D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\src\virew\Saudacai.View.Main.dfm=C:\Users\aveli\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.dfm</Transaction>
+    <Transaction>2025/08/13 08:00:57.000.151,D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\src\virew\Saudacai.View.Main.pas=C:\Users\aveli\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/08/13 08:01:10.000.799,D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\Saudacao.dproj=C:\Users\aveli\OneDrive\Documentos\Embarcadero\Studio\Projects\Project1.dproj</Transaction>
+    <Transaction>2025/08/13 08:02:25.000.849,=D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\Unit1.pas</Transaction>
+    <Transaction>2025/08/13 08:03:20.000.298,D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\src\model\Saudacao.Model.Cumprimento.pas=D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\Unit1.pas</Transaction>
+    <Transaction>2025/08/13 08:04:13.000.121,=D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\Unit1.pas</Transaction>
+    <Transaction>2025/08/13 08:04:45.000.942,D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\src\controller\Saudacao.Controller.Cumprimento.pas=D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\Unit1.pas</Transaction>
+    <Transaction>2025/08/13 08:06:59.000.510,=D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\Unit1.pas</Transaction>
+    <Transaction>2025/08/13 08:07:39.000.283,D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\src\virew\Saudacai.View.Main.pas=</Transaction>
+    <Transaction>2025/08/13 08:09:54.000.727,=D:\projetos\EMPRESAS_TESTES\VISTO_SISTEMAS\comprimento_diario\src\virew\Saudacai.View.Main.pas</Transaction>
+  </Transactions>
+</BorlandProject>

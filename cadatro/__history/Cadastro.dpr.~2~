@@ -1,0 +1,17 @@
+program Cadastro;
+
+uses
+  Vcl.Forms,
+  cadastro.dao.dmprincipal in 'src\dao\cadastro.dao.dmprincipal.pas' {dmPrincipal: TDataModule},
+  cadastro.view.main in 'src\view\cadastro.view.main.pas' {frmPrincipal};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TdmPrincipal, dmPrincipal);
+  Application.CreateForm(TfrmPrincipal, frmPrincipal);
+  Application.CreateForm(TfrmPrincipal, frmPrincipal);
+  Application.Run;
+end.
